@@ -19,14 +19,14 @@ const REFRESH_COOKIE = 'refresh_token';
 
 const accessCookieOptions = {
   httpOnly: true,
-  secure: false,
+  secure: process.env.NODE_ENV === 'production',
   sameSite: 'lax' as const,
   maxAge: 1000 * 60 * 60 * 24 * 7,
 };
 
 const refreshCookieOptions = {
   httpOnly: true,
-  secure: false,
+  secure: process.env.NODE_ENV === 'production',
   sameSite: 'lax' as const,
   path: '/auth',
   maxAge: 1000 * 60 * 60 * 24 * 7,

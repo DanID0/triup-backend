@@ -43,7 +43,7 @@ export class UserService {
         username,
         email,
         password: hashedPassword,
-      } as any,
+      } 
     });
   }
 
